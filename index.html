@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GFK - Writer & Creator</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400&display=swap');
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: #0f0f1a;
+      color: #f0e6d3;
+      font-family: 'Inter', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    /* 背景粒子 */
+    .bg {
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 20% 50%, rgba(245,166,35,0.08) 0%, transparent 60%),
+        radial-gradient(ellipse at 80% 20%, rgba(245,166,35,0.06) 0%, transparent 50%),
+        radial-gradient(ellipse at 60% 80%, rgba(15,52,96,0.4) 0%, transparent 60%);
+      z-index: 0;
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: 40px;
+    }
+
+    /* 顶部装饰线 */
+    .top-line {
+      width: 1px;
+      height: 80px;
+      background: linear-gradient(to bottom, transparent, #f5a623);
+      margin: 0 auto 40px;
+    }
+
+    /* 主标题 */
+    .name {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(5rem, 15vw, 10rem);
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      background: linear-gradient(135deg, #ffe87c 0%, #f5a623 50%, #c47a15 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1;
+      text-shadow: none;
+      position: relative;
+    }
+
+    .name::after {
+      content: 'GFK';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, #ffe87c 0%, #f5a623 50%, #c47a15 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      filter: blur(20px);
+      opacity: 0.4;
+      z-index: -1;
+    }
+
+    /* 分隔线 */
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin: 24px auto;
+      width: fit-content;
+    }
+
+    .divider-line {
+      width: 60px;
+      height: 1px;
+      background: linear-gradient(to right, transparent, #f5a623);
+    }
+
+    .divider-line.right {
+      background: linear-gradient(to left, transparent, #f5a623);
+    }
+
+    .divider-diamond {
+      width: 6px;
+      height: 6px;
+      background: #f5a623;
+      transform: rotate(45deg);
+    }
+
+    /* 副标题 */
+    .subtitle {
+      font-size: 0.85rem;
+      letter-spacing: 0.5em;
+      color: #f5a623;
+      opacity: 0.8;
+      text-transform: uppercase;
+      font-weight: 300;
+    }
+
+    /* 描述 */
+    .desc {
+      margin-top: 32px;
+      font-size: 1rem;
+      color: rgba(240,230,211,0.5);
+      letter-spacing: 0.1em;
+      font-weight: 300;
+    }
+
+    /* 底部装饰线 */
+    .bottom-line {
+      width: 1px;
+      height: 80px;
+      background: linear-gradient(to top, transparent, #f5a623);
+      margin: 40px auto 0;
+    }
+
+    /* 角落装饰 */
+    .corner {
+      position: fixed;
+      width: 40px;
+      height: 40px;
+      border-color: rgba(245,166,35,0.3);
+      border-style: solid;
+    }
+    .corner.tl { top: 24px; left: 24px; border-width: 1px 0 0 1px; }
+    .corner.tr { top: 24px; right: 24px; border-width: 1px 1px 0 0; }
+    .corner.bl { bottom: 24px; left: 24px; border-width: 0 0 1px 1px; }
+    .corner.br { bottom: 24px; right: 24px; border-width: 0 1px 1px 0; }
+
+    /* 动画 */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .container > * {
+      animation: fadeUp 1s ease forwards;
+      opacity: 0;
+    }
+    .top-line  { animation-delay: 0.1s; }
+    .name      { animation-delay: 0.3s; }
+    .divider   { animation-delay: 0.6s; }
+    .subtitle  { animation-delay: 0.8s; }
+    .desc      { animation-delay: 1.0s; }
+    .bottom-line { animation-delay: 1.2s; }
+  </style>
+</head>
+<body>
+  <div class="bg"></div>
+
+  <div class="corner tl"></div>
+  <div class="corner tr"></div>
+  <div class="corner bl"></div>
+  <div class="corner br"></div>
+
+  <div class="container">
+    <div class="top-line"></div>
+
+    <div class="name">GFK</div>
+
+    <div class="divider">
+      <div class="divider-line"></div>
+      <div class="divider-diamond"></div>
+      <div class="divider-line right"></div>
+    </div>
+
+    <div class="subtitle">Writer &nbsp;&middot;&nbsp; Creator</div>
+
+    <div class="desc">自由撰稿人</div>
+
+    <div class="bottom-line"></div>
+  </div>
+</body>
+</html>
